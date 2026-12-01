@@ -2,6 +2,7 @@
 import { useSiteModal } from '~/composables/useSiteModal'
 
 const { openQuoteModal } = useSiteModal()
+const assetUrl = useAssetUrl()
 </script>
 
 <template>
@@ -14,7 +15,7 @@ const { openQuoteModal } = useSiteModal()
         <div class="flex items-center gap-4">
           <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-br from-gold-400 to-brandOrange-500 shrink-0 shadow-lg">
             <img 
-              src="/logo_les_liens_soude_logistique (2).jpg" 
+              :src="assetUrl('/logo_les_liens_soude_logistique (2).jpg')" 
               alt="Logo Logistique" 
               class="w-full h-full rounded-full object-cover"
             />
@@ -42,7 +43,7 @@ const { openQuoteModal } = useSiteModal()
           </div>
           <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-br from-brandOrange-500 to-gold-400 shrink-0 shadow-lg">
             <img 
-              src="/logo_les_liens_soude_btp.jpg" 
+              :src="assetUrl('/logo_les_liens_soude_btp.jpg')" 
               alt="Logo BTP" 
               class="w-full h-full rounded-full object-cover"
             />
@@ -57,24 +58,24 @@ const { openQuoteModal } = useSiteModal()
         <div class="lg:col-span-6 grid grid-cols-2 gap-4">
           <div class="space-y-4">
             <img 
-              src="/images/entrepot.jpg" 
+              :src="assetUrl('/images/entrepot.jpg')" 
               alt="Entrepôt logistique moderne et stockage" 
               class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-lg border border-white/10"
             />
             <img 
-              src="/images/showroom-sanitaires.jpg" 
+              :src="assetUrl('/images/showroom-sanitaires.jpg')" 
               alt="Showroom sanitaires et carreaux contemporains" 
               class="w-full h-40 sm:h-48 object-cover rounded-2xl shadow-lg border border-white/10"
             />
           </div>
           <div class="pt-6 space-y-4">
             <img 
-              src="/images/flotte-autoroute.jpg" 
+              :src="assetUrl('/images/flotte-autoroute.jpg')" 
               alt="Flotte de transport Les Liens Soudés sur autoroute" 
               class="w-full h-40 sm:h-48 object-cover rounded-2xl shadow-lg border border-white/10"
             />
             <img 
-              src="/images/immeuble-btp.jpg" 
+              :src="assetUrl('/images/immeuble-btp.jpg')" 
               alt="Immeuble moderne réalisé par le pôle BTP" 
               class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-lg border border-white/10"
             />

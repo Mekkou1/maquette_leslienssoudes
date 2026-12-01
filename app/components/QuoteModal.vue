@@ -3,6 +3,7 @@ import { ref, watch } from 'vue'
 import { useSiteModal } from '~/composables/useSiteModal'
 
 const { isQuoteModalOpen, selectedSector, initialDetails, isModalSuccess, closeQuoteModal, submitModalQuote } = useSiteModal()
+const assetUrl = useAssetUrl()
 
 const modalName = ref('')
 const modalPhone = ref('')
@@ -53,7 +54,7 @@ async function onSubmit() {
       <div class="flex items-center gap-3.5 mb-6">
         <div class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-br from-gold-400 to-brandOrange-500 shrink-0 shadow-md">
           <img 
-            src="/logo_les_liens_soude_logistique (2).jpg" 
+            :src="assetUrl('/logo_les_liens_soude_logistique (2).jpg')" 
             alt="Logo officiel" 
             class="w-full h-full rounded-full object-cover"
           />

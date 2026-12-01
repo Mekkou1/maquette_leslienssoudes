@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 
 const email = ref('direction@lesliensoudes.ci')
+const assetUrl = useAssetUrl()
 const password = ref('admin123')
 const errorMessage = ref('')
 const isLoading = ref(false)
@@ -38,7 +39,7 @@ async function handleLogin() {
       <NuxtLink to="/" class="inline-flex items-center gap-3 group focus:outline-none mb-6">
         <div class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-br from-gold-400 via-gold-500 to-brandOrange-500 shadow-xl shadow-gold-500/25 group-hover:scale-105 transition-transform">
           <img 
-            src="/logo_les_liens_soude_logistique (2).jpg" 
+            :src="assetUrl('/logo_les_liens_soude_logistique (2).jpg')" 
             alt="Logo officiel Les Liens Soudé" 
             class="w-full h-full rounded-full object-cover"
           />

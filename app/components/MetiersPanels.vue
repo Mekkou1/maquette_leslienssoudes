@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useSiteModal } from '~/composables/useSiteModal'
 
 const { openQuoteModal } = useSiteModal()
+const assetUrl = useAssetUrl()
 
 const activeIndex = ref(0)
 
@@ -109,7 +110,7 @@ const panels = [
         >
           <!-- Image réelle d'illustration en arrière-plan -->
           <img 
-            :src="panel.bgImg" 
+            :src="assetUrl(panel.bgImg)" 
             :alt="panel.title" 
             class="panel-bg-img"
           />
@@ -133,7 +134,7 @@ const panels = [
                 class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-navy-950/80 backdrop-blur-md shadow-sm border"
                 :class="panel.color === 'orange' ? 'border-brandOrange-500/30 text-brandOrange-300' : panel.color === 'sky' ? 'border-sky-400/30 text-sky-300' : panel.color === 'emerald' ? 'border-emerald-400/30 text-emerald-300' : 'border-gold-500/30 text-gold-300'"
               >
-                <img :src="panel.badgeIconImg" :alt="panel.badge" class="w-6 h-6 rounded-full object-cover border border-gold-400" />
+                <img :src="assetUrl(panel.badgeIconImg)" :alt="panel.badge" class="w-6 h-6 rounded-full object-cover border border-gold-400" />
                 <span class="text-[11px] font-bold uppercase tracking-wider hidden sm:inline">{{ panel.badge }}</span>
               </div>
             </div>
@@ -151,7 +152,7 @@ const panels = [
               <div class="panel-details">
                 <!-- Bannière d'illustration de terrain -->
                 <div class="relative w-full h-24 sm:h-28 rounded-xl overflow-hidden mb-3 border border-white/15 shadow-md">
-                  <img :src="panel.bannerImg" :alt="panel.bannerTag" class="w-full h-full object-cover" />
+                  <img :src="assetUrl(panel.bannerImg)" :alt="panel.bannerTag" class="w-full h-full object-cover" />
                   <div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-md bg-navy-950/85 backdrop-blur-sm text-[10px] font-semibold border border-gold-500/20 text-gold-300">
                     {{ panel.bannerTag }}
                   </div>

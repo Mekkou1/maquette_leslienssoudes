@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useSiteModal } from '~/composables/useSiteModal'
 
 const { openQuoteModal } = useSiteModal()
+const assetUrl = useAssetUrl()
 
 const activeTab = ref<'neufs' | 'occasion'>('neufs')
 
@@ -154,7 +155,7 @@ function reserveVehicle(name: string) {
           <div>
             <div class="relative h-56 overflow-hidden bg-slate-900">
               <img
-                :src="car.img"
+                :src="assetUrl(car.img)"
                 :alt="car.name"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />

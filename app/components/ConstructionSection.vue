@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useSiteModal } from '~/composables/useSiteModal'
 
 const { openQuoteModal } = useSiteModal()
+const assetUrl = useAssetUrl()
 
 const statsRef = ref<HTMLElement | null>(null)
 const count1 = ref(145)
@@ -117,7 +118,7 @@ function animateValue(targetRef: any, endValue: number, duration: number) {
             
             <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full p-2 bg-gradient-to-br from-gold-400 via-brandOrange-500 to-navy-900 shadow-[0_0_50px_rgba(255,122,26,0.25)] mb-4 group-hover:scale-105 transition-transform">
               <img 
-                src="/logo_les_liens_soude_btp.jpg" 
+                :src="assetUrl('/logo_les_liens_soude_btp.jpg')" 
                 alt="Logo Officiel Les Liens Soudé BTP Construction" 
                 class="w-full h-full rounded-full object-cover shadow-inner"
               />

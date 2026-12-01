@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { useSiteModal } from '~/composables/useSiteModal'
 
 const { openQuoteModal } = useSiteModal()
+const assetUrl = useAssetUrl()
 
 const selectedCategory = ref('all')
 
@@ -162,7 +163,7 @@ const filteredPoles = computed(() => {
           <div>
             <div class="relative h-60 overflow-hidden bg-navy-900">
               <img
-                :src="pole.img"
+                :src="assetUrl(pole.img)"
                 :alt="pole.title"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />

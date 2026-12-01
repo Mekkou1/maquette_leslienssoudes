@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { useSiteModal } from '~/composables/useSiteModal'
 
 const { openQuoteModal } = useSiteModal()
+const assetUrl = useAssetUrl()
 
 const currentLogo = ref<'logistique' | 'btp'>('logistique')
 const canvasRef = ref<HTMLCanvasElement | null>(null)
@@ -303,7 +304,7 @@ onUnmounted(() => {
               <!-- Image 1 : Logo Officiel Logistique, Fret, Véhicules & Import-Export -->
               <img 
                 v-show="currentLogo === 'logistique'"
-                src="/logo_les_liens_soude_logistique (2).jpg" 
+                :src="assetUrl('/logo_les_liens_soude_logistique (2).jpg')" 
                 alt="Logo Officiel Les Liens Soudé Logistique" 
                 class="w-full h-full rounded-full object-cover transition-all duration-700 scale-100"
               />
@@ -311,7 +312,7 @@ onUnmounted(() => {
               <!-- Image 2 : Logo Officiel BTP, Soudure & Construction -->
               <img 
                 v-show="currentLogo === 'btp'"
-                src="/logo_les_liens_soude_btp.jpg" 
+                :src="assetUrl('/logo_les_liens_soude_btp.jpg')" 
                 alt="Logo Officiel Les Liens Soudé BTP Construction" 
                 class="w-full h-full rounded-full object-cover transition-all duration-700 scale-100"
               />

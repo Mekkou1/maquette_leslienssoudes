@@ -33,6 +33,7 @@ interface SiteStats {
 }
 
 const user = ref<{ name: string; email: string; role: string } | null>(null)
+const assetUrl = useAssetUrl()
 const currentTab = ref<'dashboard' | 'quotes' | 'vehicles' | 'stats'>('dashboard')
 const isLoading = ref(true)
 
@@ -251,7 +252,7 @@ async function saveStats() {
         <div class="flex items-center gap-3.5">
           <div class="w-10 h-10 rounded-full p-0.5 bg-gradient-to-br from-gold-400 to-brandOrange-500 shrink-0 shadow-md">
             <img 
-              src="/logo_les_liens_soude_logistique (2).jpg" 
+              :src="assetUrl('/logo_les_liens_soude_logistique (2).jpg')" 
               alt="Logo" 
               class="w-full h-full rounded-full object-cover"
             />
@@ -602,7 +603,7 @@ async function saveStats() {
           >
             <div>
               <div class="relative h-44 overflow-hidden bg-slate-950">
-                <img :src="v.img" :alt="v.name" class="w-full h-full object-cover" />
+                <img :src="assetUrl(v.img || '')" :alt="v.name" class="w-full h-full object-cover" />
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-navy-950/90 text-gold-400 text-xs font-bold">
                   {{ v.badge }}
                 </span>

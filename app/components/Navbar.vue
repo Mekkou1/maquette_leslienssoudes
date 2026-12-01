@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useSiteModal } from '~/composables/useSiteModal'
 
 const { openQuoteModal } = useSiteModal()
+const assetUrl = useAssetUrl()
 const isMobileMenuOpen = ref(false)
 
 function toggleMobileMenu() {
@@ -25,7 +26,7 @@ function handleMobileNav(sector?: string) {
         <a href="#accueil" class="flex items-center gap-3.5 group focus:outline-none">
           <div class="relative w-12 h-12 rounded-full p-0.5 bg-gradient-to-br from-gold-400 via-gold-500 to-brandOrange-500 shadow-lg shadow-gold-500/25 group-hover:scale-105 transition-transform shrink-0">
             <img 
-              src="/logo_les_liens_soude_logistique (2).jpg" 
+              :src="assetUrl('/logo_les_liens_soude_logistique (2).jpg')" 
               alt="Logo officiel Les Liens Soudé" 
               class="w-full h-full rounded-full object-cover"
             />

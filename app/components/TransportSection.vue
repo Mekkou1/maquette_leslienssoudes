@@ -2,6 +2,7 @@
 import { useSiteModal } from '~/composables/useSiteModal'
 
 const { openQuoteModal } = useSiteModal()
+const assetUrl = useAssetUrl()
 </script>
 
 <template>
@@ -14,7 +15,7 @@ const { openQuoteModal } = useSiteModal()
         <div class="lg:col-span-6">
           <div class="relative rounded-2xl overflow-hidden border border-gold-500/35 shadow-2xl bg-navy-950">
             <img
-              src="/images/port-fret.jpg"
+              :src="assetUrl('/images/port-fret.jpg')"
               alt="Flotte logistique et transport Les Liens Soudés"
               class="w-full h-[360px] sm:h-[440px] object-cover opacity-90"
             />

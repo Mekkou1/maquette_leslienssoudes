@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const currentYear = new Date().getFullYear()
+const assetUrl = useAssetUrl()
 </script>
 
 <template>
@@ -12,7 +13,7 @@ const currentYear = new Date().getFullYear()
           <div class="flex items-center gap-3 mb-4">
             <div class="w-12 h-12 rounded-full p-0.5 bg-gradient-to-br from-gold-400 to-brandOrange-500 shrink-0 shadow-md">
               <img 
-                src="/logo_les_liens_soude_logistique (2).jpg" 
+                :src="assetUrl('/logo_les_liens_soude_logistique (2).jpg')" 
                 alt="Logo officiel" 
                 class="w-full h-full rounded-full object-cover"
               />
